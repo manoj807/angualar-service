@@ -1,0 +1,28 @@
+<div class="post-container">
+  <h2>All posts are here</h2>
+  <button (click)="getAllPosts()">Get all post</button>
+  <button (click)="getSinglePost()">Get single post</button>
+  <h2>Number of posts : {{ posts.length }}</h2>
+  <table>
+    <tr>
+      <th>Id</th>
+      <th>Title</th>
+      <th>Content</th>
+      <th>Userid</th>
+    </tr>
+    <tr *ngFor="let p of posts">
+      <td>
+        {{ p.id }}
+      </td>
+      <td>
+        {{ p.title }}
+      </td>
+      <td>
+        {{ p.body }}
+      </td>
+      <td>
+        {{ p.userId }}
+      </td>
+    </tr>
+  </table>
+</div>
