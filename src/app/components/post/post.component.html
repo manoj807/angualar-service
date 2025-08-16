@@ -1,7 +1,15 @@
 <div class="post-container">
   <h2>All posts are here</h2>
-  <button (click)="getAllPosts()">Get all post</button>
-  <button (click)="getSinglePost()">Get single post</button>
+  <button (click)="getAllPostLocal()">Get all post</button>
+  <button (click)="getSinlgePostLocal()">Get single post</button>
+  <button (click)="createPost()">Create Post</button>
+  <div class="loader" *ngIf="loading">
+    <h1>Loading Please wait...</h1>
+  </div>
+  <div class="single-post" *ngIf="post">
+    <h3>{{ post.title }}</h3>
+    <p>{{ post.body }}</p>
+  </div>
   <h2>Number of posts : {{ posts.length }}</h2>
   <table>
     <tr>

@@ -7,8 +7,9 @@ import { UserDetailsComponent } from './components/user-details/user-details.com
 import { UserService } from './services/user.service';
 import { LoginService } from './services/login.service';
 import { RandomComponent } from './components/random/random.component';
-import { HttpClientModule } from '@angular/common/http';
+import { HTTP_INTERCEPTORS, HttpClientModule } from '@angular/common/http';
 import { PostComponent } from './components/post/post.component';
+import { OneInterceptor } from './interceptors/one.interceptor';
 
 @NgModule({
   declarations: [
@@ -19,7 +20,13 @@ import { PostComponent } from './components/post/post.component';
     PostComponent,
   ],
   imports: [BrowserModule, HttpClientModule],
-  providers: [],
+  providers: [
+    {
+      provide: HTTP_INTERCEPTORS,
+      useClass: OneInterceptor,
+      multi: true,
+    },
+  ],
   bootstrap: [AppComponent],
 })
 export class AppModule {}

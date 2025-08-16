@@ -1,6 +1,7 @@
 import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
 import { Component } from '@angular/core';
 import { Post } from 'src/app/models/post.model';
+import { PostApiService } from 'src/app/services/post-api.service';
 
 @Component({
   selector: 'app-post',
@@ -8,42 +9,14 @@ import { Post } from 'src/app/models/post.model';
   styleUrls: ['./post.component.css'],
 })
 export class PostComponent {
-  allPostUrl = `https://jsonplaceholder.typicode.com/posts`;
-  singlePostUrl = `https://jsonplaceholder.typicode.com/posts/1`;
   posts: Post[] = [];
   post: Post | undefined;
-  constructor(private http: HttpClient) {}
+  loading = false;
+  constructor(private postApi: PostApiService) {}
 
-  getSinglePost() {
-    const headers = new HttpHeaders();
-    headers.append('Content-Type', 'application/json');
-    const params = new HttpParams();
-    params.append('title', 'this is my title');
-    params.append('sortBy', 'title');
-
-    this.http
-      .get<Post>(this.singlePostUrl, {
-        headers: headers,
-        params: params,
-      })
-      .subscribe({
-        next: (data) => {
-          console.log(data);
-          this.post = data;
-        },
-        error: (error) => {
-          console.log(error);
-        },
-        complete: () => {
-          console.log('complete single request');
-        },
-      });
-  }
-
-  getAllPosts() {
-    console.log('going for get request');
-    //get request to server
-    this.http.get<Post[]>(this.allPostUrl).subscribe({
+  getAllPostLocal() {
+    this.loading = true;
+    this.postApi.getAllPosts().subscribe({
       next: (response) => {
         console.log(response);
         this.posts = response;
@@ -53,6 +26,42 @@ export class PostComponent {
       },
       complete: () => {
         console.log('Request completed with response');
+        this.loading = false;
+      },
+    });
+  }
+
+  getSinlgePostLocal() {
+    this.loading = true;
+    this.postApi.getSinglePost(1).subscribe({
+      next: (data) => {
+        console.log(data);
+        this.post = data;
+      },
+      error: (error) => {
+        console.log(error);
+        this.loading = false;
+      },
+      complete: () => {
+        console.log('complete single request');
+        this.loading = false;
+      },
+    });
+  }
+
+  //create new post
+  createPost() {
+    let post = new Post(0, 'This is new post', 'this is body of the post', 2);
+    console.log(post);
+    this.postApi.createPost(post).subscribe({
+      next: (data) => {
+        console.log(data);
+      },
+      error: (error) => {
+        console.log(error);
+      },
+      complete: () => {
+        console.log('creation completed');
       },
     });
   }
